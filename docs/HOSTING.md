@@ -1,43 +1,67 @@
 # Free build-host assessment
 
-Checked against current official documentation on 2026-11-30.
+Checked on 2026-11-30. This document records feasibility, not a promise that any free service will allocate a machine.
 
-## Official LineageOS requirements for gale
+## Required build host
 
-The official Redmi 13C build guide lists:
-- x86_64 Linux, macOS, or Windows host (Ubuntu is recommended)
-- 64 GB RAM for LineageOS 21 and newer
-- 400 GB storage for LineageOS 21 and newer
-- Official branch: `lineage-24.0`
+For the official Redmi 13C `gale` LineageOS 24.0 build, use a 64-bit x86_64 Linux host. The official device build guide recommends at least 64 GB RAM and 400 GB free storage for LineageOS 21 and newer.
 
-Source: https://wiki.lineageos.org/devices/gale/build/
+Official guide: https://wiki.lineageos.org/devices/gale/build/
 
-## Tested Google Colab free session
+## Free services assessed
 
-The user's Colab session reported:
-- 2 CPU cores
-- 13,286,924 kB RAM (about 12.7 GiB)
-- 107.62 GB total storage
+### Google Colab free
 
-Conclusion: insufficient for a full supported LineageOS build. Do not run `repo sync` or `brunch gale` in this session.
+A real session tested for this project reported 2 CPU cores, about 12.7 GiB RAM and 107.62 GB total storage. This is below the recommended build resources.
 
-## GitHub-hosted standard runners
+Google also states that free resources are dynamic, not guaranteed, and free sessions can run for at most 12 hours depending on availability and usage.
 
-For public repositories, standard GitHub-hosted runners are currently free and unlimited. The standard Ubuntu runner provides:
-- 4 CPU cores
-- 16 GB RAM
-- 14 GB SSD
+Official limits: https://research.google.com/colaboratory/faq.html
 
-Source: https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job
+**Decision:** not suitable for a complete build. Do not start `repo sync` or `brunch gale` there.
 
-Conclusion: RAM and especially disk are insufficient for a full LineageOS build. GitHub Actions in this repository is therefore configured only for lightweight project/documentation validation, not ROM compilation.
+### GitHub-hosted public runners
 
-## Free-only decision
+GitHub's current standard public Ubuntu runner provides 4 CPU cores, 16 GB RAM and 14 GB SSD. Public repository standard runners are free, but the storage and RAM are insufficient.
 
-No paid runner, cloud VM, trial requiring a payment method, or subscription is authorized for this project. Full compilation remains blocked until a genuinely free host meeting the official requirements is available.
+Official documentation: https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job
 
-Potential future paths may include a personally owned Linux workstation/server or a legitimate free research/education compute allocation, if the user independently qualifies. Availability must be verified; do not assume it exists.
+**Decision:** use Actions for linting, documentation checks and small scripts only—not Android ROM compilation.
+
+### Oracle Cloud Always Free
+
+Oracle's official Always Free allowance currently provides up to 2 OCPUs and 12 GB RAM on Ampere A1, with 200 GB total block-volume storage. This is ARM-based, below the RAM and disk recommendations, and not the x86_64 host specified for this device build.
+
+Official resources: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+
+**Decision:** not suitable for this build. Do not sign up expecting it to compile GaleOS.
+
+### Kaggle notebooks
+
+Recent independent measurements report around 30 GiB RAM and about 19.5 GiB usable working storage, with session time limits. Even if those figures are available on an account, storage is far below the required amount and sessions are temporary.
+
+Reference: https://aimultiple.com/free-cloud-gpu
+
+**Decision:** not suitable for a complete LineageOS source checkout and build.
+
+## Project decision: free-only
+
+No paid runner, cloud VM, trial requiring a payment method, or subscription is authorized. Do not use a credit card or upgrade an account for this project.
+
+At present, no verified, genuinely free hosted option has been found that meets the official architecture, RAM and storage requirements. Full compilation is therefore blocked until a suitable free x86_64 Linux host becomes available.
+
+Possible future routes:
+- a personally owned x86_64 Linux workstation/server with sufficient RAM and disk;
+- a legitimate research or education compute allocation, if the user independently qualifies and its terms permit Android OS compilation.
+
+Do not assume either option is available.
+
+## Repository automation status
+
+The lightweight GitHub Actions workflow at `.github/workflows/project-validation.yml` now passes. It checks that the core project documents exist and are non-empty. It does not compile Android.
+
+Latest successful validation run: https://github.com/Tammarjan/GaleOS/actions
 
 ## Safety gate
 
-Never start a full source sync on an undersized runner. Never flash a generated image until the exact device variant, firmware prerequisite, recovery compatibility, checksums, and backup/recovery plan are verified.
+Never start a full source sync on an undersized runner. Never publish an unverified image as stable. Never flash a generated image until the exact device variant, firmware prerequisite, recovery compatibility, checksums, installation steps and recovery plan have all been verified.
