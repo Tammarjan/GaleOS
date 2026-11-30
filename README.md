@@ -28,6 +28,8 @@ GaleOS is being developed from the official LineageOS device support for `gale`.
 
 - [x] GitHub project created
 - [x] Official LineageOS device/build documentation checked
+- [x] Free build-host feasibility assessed
+- [x] Lightweight GitHub Actions project validation added
 - [ ] Build host with sufficient RAM and storage secured
 - [ ] Upstream baseline source synced
 - [ ] Device-specific vendor blobs prepared
@@ -39,12 +41,16 @@ GaleOS is being developed from the official LineageOS device support for `gale`.
 
 The official guide recommends a recent x86_64 host, at least 64 GB RAM and approximately 400 GB storage for LineageOS 21 and newer. A tested free Google Colab session in this project reported 2 CPU cores, about 12.7 GB RAM and 107.62 GB total storage; it is not a viable full-build host.
 
+Standard GitHub-hosted public runners provide 16 GB RAM and 14 GB SSD, also insufficient for a full ROM build. GitHub Actions is configured only for lightweight project validation.
+
 No paid cloud service is part of this project. Do not start a full source sync on an undersized runtime.
 
 ## Repository layout
 
 - `docs/BUILD_PLAN.md` — staged development and verification plan
 - `docs/DEVICE_NOTES.md` — known device identity and compatibility cautions
+- `docs/HOSTING.md` — free build-host assessment
+- `.github/workflows/project-validation.yml` — lightweight documentation validation
 
 ## Safety
 
