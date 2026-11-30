@@ -50,3 +50,26 @@ The current official LineageOS installation guide for the Redmi 13C uses a `vend
 Re-check the official guide and exact firmware requirement before any installation:
 - https://lineageos.github.io/lineage_wiki/devices/gale/install/variant1/
 - https://lineageos.github.io/lineage_wiki/devices/gale/build/variant1/
+
+
+## Additional read-only identity and firmware audit
+
+User-reported property output:
+- `ro.product.device=gale`
+- `ro.product.vendor.device=gale`
+- `ro.build.version.release=13`
+- `ro.build.version.incremental=V14.0.8.0.TGPMIXM`
+- `ro.boot.hwc=Global`
+- `ro.boot.hwversion=1.29.0`
+
+This confirms the reported device codename and Global hardware region. The installed build suffix `MIXM` is consistent with Global firmware. It does not establish that a newer package is safe to install by itself.
+
+### Android 15 Global firmware research lead (not an install recommendation)
+
+The official LineageOS guide requires Android 15 stock firmware for `gale`. Public firmware indexes list Global Android 15 packages using the `VGPMIXM` suffix, including the `OS2.0.x.VGPMIXM` family. These indexes are discovery references only; before any update, resolve the exact package from Xiaomi's official CDN, confirm it is for `gale_global`, verify the full package name and checksum where published, and confirm the update path for this exact current build.
+
+Do not treat this research lead as permission to flash a recovery ZIP or Fastboot TGZ. The package types have different installation methods and risks. No package has been selected or downloaded.
+
+Research references:
+- https://mirom.ezbox.idv.tw/en/phone/gale/roms-global-stable/
+- https://xiaomihive.com/firmware/gale/
