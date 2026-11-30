@@ -80,3 +80,19 @@ Research pages:
 Important: these are third-party indexes that say their download links point to Xiaomi CDN. The direct download-link click could not be independently resolved in this research session. No file has been downloaded, its checksum has not been verified, and this candidate is NOT approved for installation.
 
 The recovery ZIP and Fastboot TGZ are not interchangeable. The device currently runs Android 13, is rooted with Magisk, and has third-party TWRP according to user reports. The safe Android 13-to-Android 15 update path for this exact modified state remains unverified. Do not sideload the ZIP in TWRP or flash the TGZ using improvised phone-only commands. Official LineageOS instructions separately require Android 15 firmware and a computer with ADB/Fastboot.
+
+
+## Root configuration audit (user-reported, read-only)
+
+On 2026-11-30 the user ran:
+```text
+Magisk version: 31.1:MAGISK:R
+Magisk path: /debug_ramdisk
+Installed modules: (empty listing)
+```
+
+Interpretation limits:
+- Magisk 31.1 is installed and the shell reports its path as `/debug_ramdisk`.
+- The modules directory listing returned no entries at the time of the check.
+- This does not prove that the stock boot image is untouched, nor does it establish which exact partition/image Magisk patched.
+- Preserve a verified copy of the original matching firmware images before any update. Do not uninstall Magisk or restore/flash boot images until the exact current firmware and slot mapping are verified.
