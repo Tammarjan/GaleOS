@@ -96,3 +96,20 @@ Interpretation limits:
 - The modules directory listing returned no entries at the time of the check.
 - This does not prove that the stock boot image is untouched, nor does it establish which exact partition/image Magisk patched.
 - Preserve a verified copy of the original matching firmware images before any update. Do not uninstall Magisk or restore/flash boot images until the exact current firmware and slot mapping are verified.
+
+
+## Boot security state audit (user-reported, read-only)
+
+On 2026-11-30 the user ran:
+```text
+ro.boot.slot_suffix = _b
+ro.boot.verifiedbootstate = orange
+ro.boot.vbmeta.device_state = unlocked
+ro.twrp.version = (empty)
+```
+
+Interpretation:
+- Active slot remains `_b` at this check.
+- Verified Boot state `orange` and vbmeta device state `unlocked` are consistent with an unlocked bootloader / modified verified-boot chain.
+- The empty `ro.twrp.version` property does not establish whether TWRP is installed or absent.
+- No conclusion about exact patched boot/vendor_boot image can be made from these properties.
