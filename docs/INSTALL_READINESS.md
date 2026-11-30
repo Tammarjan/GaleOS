@@ -36,6 +36,17 @@ Sources (re-check immediately before any future action):
 3. No complete ROM source tree has been synced and no ROM has been compiled.
 4. The exact Android 15 firmware package and its compatibility with the reported model/region have not yet been verified.
 5. No validated recovery/fastboot workflow has been established for the user's phone-only setup.
+6. The user checked the built-in MIUI updater on 2026-11-30; it displayed “No updates available.” This confirms no OTA was offered in that check, not that no newer official firmware exists.
+
+## Firmware research note (not an installation approval)
+
+Third-party firmware indexes currently list a Global Android 15 package family for `gale_global`, including `OS2.0.209.0.VGPMIXM` (HyperOS 2 / Android 15). They describe separate Recovery ZIP and Fastboot TGZ packages. The built-in updater did not offer an update to this user at the time of checking.
+
+These indexes are discovery aids, not Xiaomi's own confirmation that this specific phone should install a particular package from Android 13. Do not use an incremental OTA package unless its stated source build exactly matches the phone. Do not sideload a full Recovery ZIP or flash a Fastboot TGZ until Xiaomi package provenance, model/region match, downgrade/upgrade path, anti-rollback constraints, root/recovery state, and data-loss implications have been checked.
+
+Research references:
+- https://mirom.ezbox.idv.tw/en/phone/gale/roms-global-stable/
+- https://miuirom.org/phones/redmi-13c
 
 ## Safe next actions (read-only until prerequisites are solved)
 
