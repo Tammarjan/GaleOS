@@ -36,12 +36,9 @@ jobs:
             echo "OK: $file"
           done
 
-      - name: Confirm no accidental build workflow
+      - name: Ensure this repository has no ROM build workflow yet
         shell: bash
         run: |
           set -euo pipefail
-          if grep -R -nE 'repo sync|brunch gale' .github/workflows; then
-            echo "::error::A full Android build must not run on this undersized standard runner."
-            exit 1
-          fi
-          echo "OK: this workflow performs documentation checks only."
+          test ! -f .github/workflows/android-rom-build.yml
+          echo "OK: no full ROM build is configured on the undersized standard runner."
