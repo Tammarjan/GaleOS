@@ -41,9 +41,9 @@ GaleOS is being developed from the official LineageOS device support for `gale`.
 
 The official guide recommends a recent x86_64 host, at least 64 GB RAM and approximately 400 GB storage for LineageOS 21 and newer. A tested free Google Colab session in this project reported 2 CPU cores, about 12.7 GB RAM and 107.62 GB total storage; it is not a viable full-build host.
 
-Standard GitHub-hosted public runners provide 16 GB RAM and 14 GB SSD, also insufficient for a full ROM build. GitHub Actions is configured only for lightweight project validation.
+Standard GitHub-hosted public runners, Oracle Always Free, and the notebook options assessed are also below the required resources. GitHub Actions is configured only for lightweight project validation; its validation workflow has passed.
 
-No paid cloud service is part of this project. Do not start a full source sync on an undersized runtime.
+No verified free hosted build machine currently meets the required architecture, RAM and storage. No paid cloud service, trial requiring a payment method, or subscription is part of this project. Do not start a full source sync on an undersized runtime. See [docs/HOSTING.md](docs/HOSTING.md) for the assessment.
 
 ## Repository layout
 
