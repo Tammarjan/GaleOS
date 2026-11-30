@@ -113,3 +113,17 @@ Interpretation:
 - Verified Boot state `orange` and vbmeta device state `unlocked` are consistent with an unlocked bootloader / modified verified-boot chain.
 - The empty `ro.twrp.version` property does not establish whether TWRP is installed or absent.
 - No conclusion about exact patched boot/vendor_boot image can be made from these properties.
+
+
+## Original stock Fastboot ROM used during recovery/root workflow
+
+The user confirms that the original MIUI 14 Global Fastboot ROM downloaded in the 2026-11-28 workflow was used on 2026-11-30 to extract `boot.img` for the TWRP/Magisk setup.
+
+Recorded package details from that workflow:
+- Filename: `gale_global_images_V14.0.8.0.TGPMIXM_20240122.0000.00_13.0_global_b1cb991098.tgz`
+- Build: `V14.0.8.0.TGPMIXM`
+- Android: 13
+- Region: Global
+- Expected MD5 recorded at download time: `b1cb9910983bfdaf8f50465075e6cd95`
+
+The user confirms the archive was downloaded and its `boot.img` was extracted/used. Its current on-device storage location and whether the original archive is still retained have not been verified. The extracted `boot.img` is not necessarily an unmodified boot image after Magisk patching; keep original and patched images clearly separate. This Android 13 package is a useful matching reference for the currently reported firmware, but it does not satisfy the Android 15 prerequisite for the current official LineageOS install guide.
