@@ -1,0 +1,47 @@
+name: GaleOS project validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-project:
+    name: Validate project documentation
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check required project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(
+            "README.md"
+            "docs/BUILD_PLAN.md"
+            "docs/DEVICE_NOTES.md"
+            "docs/HOSTING.md"
+          )
+          for file in "${required[@]}"; do
+            test -s "$file" || {
+              echo "::error::Missing or empty required file: $file"
+              exit 1
+            }
+            echo "OK: $file"
+          done
+
+      - name: Confirm no accidental build workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -R -nE 'repo sync|brunch gale' .github/workflows; then
+            echo "::error::A full Android build must not run on this undersized standard runner."
+            exit 1
+          fi
+          echo "OK: this workflow performs documentation checks only."
