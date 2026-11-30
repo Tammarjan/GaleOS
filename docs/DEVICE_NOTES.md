@@ -28,3 +28,25 @@ Do not update firmware or flash any partitions as part of this repository setup.
 - https://wiki.lineageos.org/devices/gale/install/
 
 These upstream sources may change. Re-check them before each build or installation.
+
+
+## Read-only partition audit (user-reported)
+
+Collected on the running device using read-only `ls`, `getprop`, and `blockdev --getsize64` commands. No partitions were written.
+
+| Item | Observed value |
+|---|---|
+| Active slot | `_b` |
+| `boot_a`, `boot_b` | 67,108,864 bytes (64 MiB) each |
+| `vendor_boot_a`, `vendor_boot_b` | 67,108,864 bytes (64 MiB) each |
+| `dtbo_a`, `dtbo_b` | 8,388,608 bytes (8 MiB) each |
+| `vbmeta_a`, `vbmeta_b` | 8,388,608 bytes (8 MiB) each |
+| `super` | 7,516,192,768 bytes (7 GiB) |
+
+The visible by-name partition list includes paired A/B boot, vendor_boot, dtbo, vbmeta, and other firmware partitions, plus a `super` container. These observations are a device snapshot, not a complete partition map or flashing recipe. Do not infer image compatibility or safe flash targets from sizes alone.
+
+The current official LineageOS installation guide for the Redmi 13C uses a `vendor_boot.img` recovery image and instructs flashing it to `vendor_boot`. It also requires Android 15 stock firmware before installation. The user's audited stock firmware is Android 13, so this prerequisite is not currently met.
+
+Re-check the official guide and exact firmware requirement before any installation:
+- https://lineageos.github.io/lineage_wiki/devices/gale/install/variant1/
+- https://lineageos.github.io/lineage_wiki/devices/gale/build/variant1/
