@@ -49,6 +49,8 @@ No verified free hosted build machine currently meets the required architecture,
 
 - `docs/BUILD_PLAN.md` — staged development and verification plan
 - `docs/DEVICE_NOTES.md` — known device identity and compatibility cautions
+- `docs/DEVICE_AUDIT.md` — safe, read-only handset audit procedure
+- `tools/device-audit.sh` — read-only Termux audit script
 - `docs/HOSTING.md` — free build-host assessment
 - `.github/workflows/project-validation.yml` — lightweight documentation validation
 
