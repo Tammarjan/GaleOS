@@ -62,3 +62,21 @@ Research references:
 - Do not switch active slots, wipe/format data, relock the bootloader, or install firmware until the exact package and recovery route are verified.
 - Do not treat the currently installed TWRP as interchangeable with official LineageOS recovery.
 - Do not claim GaleOS/LineageOS has been built until a complete successful build artifact exists.
+
+
+## Candidate Global Android 15 firmware found (research only)
+
+A firmware index currently lists this candidate for Redmi 13C / POCO C65 codename `gale`, Global region:
+- Build: `OS2.0.209.0.VGPMIXM`
+- Android: 15
+- Recovery package filename: `gale_global-ota_full-OS2.0.209.0.VGPMIXM-user-15.0-386b5b1265.zip`
+- Fastboot package filename: `gale_global_images_OS2.0.209.0.VGPMIXM_20260917.0000.00_15.0_global_bfd361533b.tgz`
+- Third-party indexes list approximate sizes 4.6 GB and 7.3 GB and MD5 values, but these have not been independently validated against a downloaded file.
+
+Research pages:
+- https://rom.123wen.cn/en/firmware/redmi-13c-gale/global/os2.0.209.0.vgpmixm/
+- https://mirom.ezbox.idv.tw/en/phone/gale/
+
+Important: these are third-party indexes that say their download links point to Xiaomi CDN. The direct download-link click could not be independently resolved in this research session. No file has been downloaded, its checksum has not been verified, and this candidate is NOT approved for installation.
+
+The recovery ZIP and Fastboot TGZ are not interchangeable. The device currently runs Android 13, is rooted with Magisk, and has third-party TWRP according to user reports. The safe Android 13-to-Android 15 update path for this exact modified state remains unverified. Do not sideload the ZIP in TWRP or flash the TGZ using improvised phone-only commands. Official LineageOS instructions separately require Android 15 firmware and a computer with ADB/Fastboot.
