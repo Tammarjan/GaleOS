@@ -1,0 +1,53 @@
+# GaleOS installation readiness
+
+## Current status: NOT READY TO FLASH
+
+This file records verified prerequisites and the remaining blockers for the user's Redmi 13C 4G (`gale`). It is a safety checklist, not a flashing script.
+
+## Device observations
+
+- Model reported by device audit: Xiaomi Redmi 13C 4G, `23106RN0DA`.
+- Codename: `gale`.
+- Stock firmware reported: MIUI Global `V14.0.8.0.TGPMIXM`, Android 13.
+- Active slot at audit: `_b`.
+- A/B boot and vendor_boot partitions: 64 MiB each.
+- A/B dtbo and vbmeta partitions: 8 MiB each.
+- `super` container: 7,516,192,768 bytes.
+- User reports bootloader unlocked, Magisk root, and TWRP installed.
+- Build host: no PC; Colab free runtime tested at about 12.7 GiB RAM and 107.6 GB storage, below the official build guide's stated requirements.
+
+## Official upstream requirements checked
+
+The official LineageOS Redmi 13C installation guide currently states:
+- Required stock firmware: Android 15 (check Android version, not vendor OS version).
+- Device must be booted into stock OS at least once and calls/SMS should be verified before installation.
+- Official LineageOS recovery image is named `vendor_boot.img` and the guide recommends its own recovery; other recoveries may not work for install/update.
+- Installation instructions require a computer with ADB and Fastboot.
+- The current build guide lists branch `lineage-24.0` and recommends a recent x86_64 host with 64 GB RAM and 400 GB storage for LineageOS 21 and newer.
+
+Sources (re-check immediately before any future action):
+- https://lineageos.github.io/lineage_wiki/devices/gale/install/variant1/
+- https://lineageos.github.io/lineage_wiki/devices/gale/build/variant1/
+
+## Hard blockers
+
+1. The audited Android 13 firmware does not meet the guide's Android 15 firmware prerequisite.
+2. The current free Colab runtime is substantially below the documented build RAM and storage requirements.
+3. No complete ROM source tree has been synced and no ROM has been compiled.
+4. The exact Android 15 firmware package and its compatibility with the reported model/region have not yet been verified.
+5. No validated recovery/fastboot workflow has been established for the user's phone-only setup.
+
+## Safe next actions (read-only until prerequisites are solved)
+
+1. Confirm exact product/variant and region from stock system properties and firmware metadata.
+2. Research the exact official Android 15 stock firmware package for that variant; verify package integrity and source before any update is considered.
+3. Preserve the user's existing full backup and confirm a separate copy exists before any firmware change.
+4. Identify a genuinely free, persistent x86_64 Linux build host meeting upstream requirements. Do not start a full source sync on undersized Colab/GitHub runners.
+5. Only after firmware and build prerequisites are met, review the official install guide line-by-line and prepare a recovery/rollback plan.
+
+## Explicit prohibitions
+
+- Do not flash `boot`, `vendor_boot`, `lk`, `vbmeta`, `preloader`, or any other partition based only on partition names or sizes.
+- Do not switch active slots, wipe/format data, relock the bootloader, or install firmware until the exact package and recovery route are verified.
+- Do not treat the currently installed TWRP as interchangeable with official LineageOS recovery.
+- Do not claim GaleOS/LineageOS has been built until a complete successful build artifact exists.
